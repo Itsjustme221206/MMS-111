@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive mini-website exploring gender bias and representation in AI-generated images.">
+<title>Beyond the Prompt — Who Gets to Be Seen?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--paper:#f7f4ee;--ink:#242521;--muted:#696b63;--line:#d9d5ca;--rust:#a84f3e;--rust-dark:#813b30;--sage:#dce3d6;--lav:#e7e1ed;--white:#fffefa;--gold:#d7b56d;--shadow:0 18px 50px rgba(39,36,29,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.65}a{color:inherit}
+.topbar{height:76px;padding:0 clamp(22px,7vw,100px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(247,244,238,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{font-size:.77rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.brand b{color:var(--rust)}
+nav{display:flex;gap:28px}nav a{text-decoration:none;color:var(--muted);font-size:.84rem}nav a:hover,nav a:focus{color:var(--rust)}
+.hero{min-height:640px;padding:100px clamp(22px,10vw,150px) 85px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 84% 28%,rgba(220,227,214,.95),transparent 32%),radial-gradient(ellipse at 10% 92%,rgba(231,225,237,.75),transparent 35%)}
+.kicker,.eyebrow{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--rust)}
+.hero h1{font:600 clamp(3.4rem,8vw,7rem)/.98 'Playfair Display',Georgia,serif;letter-spacing:-.045em;max-width:880px;margin:25px 0 24px}
+.hero h1 em{font-weight:500;color:var(--rust)}
+.hero-copy{font-size:1.08rem;color:#55574f;max-width:630px}
+.hero-meta{display:flex;align-items:center;gap:18px;margin-top:38px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:white;padding:14px 20px;border-radius:2px;text-decoration:none;font-size:.86rem;font-weight:600;transition:.2s}
+.cta:hover{background:var(--rust-dark);transform:translateY(-2px)}
+.note{font-size:.78rem;color:var(--muted)}
+.hero-mark{position:absolute;right:9%;bottom:10%;width:190px;height:190px;border:1px solid rgba(168,79,62,.45);border-radius:50%;display:grid;place-items:center;color:var(--rust);font:italic 1rem 'Playfair Display',serif;transform:rotate(-12deg)}
+.hero-mark:before{content:"";position:absolute;inset:12px;border:1px dashed rgba(168,79,62,.45);border-radius:50%}
+main section{padding:90px clamp(22px,10vw,150px);max-width:1500px;margin:auto}
+.section-head{display:grid;grid-template-columns:100px 1fr;gap:22px;align-items:start;margin-bottom:36px}
+.index{font:500 1.1rem 'Playfair Display',serif;color:var(--rust);padding-top:8px}
+h2{font:600 clamp(2.1rem,4.5vw,3.8rem)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.025em;margin:0 0 16px}
+.lede{max-width:720px;color:var(--muted);margin:0}
+.issue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.issue-card{background:var(--white);padding:28px;border:1px solid var(--line);min-height:220px;box-shadow:var(--shadow)}
+.issue-card .symbol{font:500 2rem 'Playfair Display',serif;color:var(--rust)}
+.issue-card h3{font-size:1rem;margin:17px 0 8px}.issue-card p{font-size:.9rem;color:var(--muted);margin:0}
+.band{background:#eaece5;max-width:none}
+.band-inner{max-width:1200px;margin:auto}
+.lab-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:38px;align-items:stretch}
+.surface{background:var(--white);border:1px solid var(--line);padding:30px;box-shadow:var(--shadow)}
+.surface h3{font:600 1.45rem 'Playfair Display',serif;margin:0 0 8px}
+.subtle{color:var(--muted);font-size:.88rem;margin-top:0}
+label{display:block;font-weight:700;font-size:.82rem;margin:20px 0 8px}
+select,textarea{width:100%;font:inherit;background:#fff;border:1px solid #c9c5ba;border-radius:2px;padding:13px;color:var(--ink)}
+select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(168,79,62,.35);outline-offset:3px}
+.action{margin-top:20px;border:0;background:var(--rust);color:white;padding:13px 18px;font:600 .86rem 'DM Sans',sans-serif;cursor:pointer}
+.action:hover{background:var(--rust-dark)}
+.sample{min-height:165px;background:#f3f0e8;padding:22px;margin-top:18px;border-left:3px solid var(--gold)}
+.sample small{display:block;color:var(--rust);text-transform:uppercase;letter-spacing:.13em;font-size:.68rem;font-weight:700;margin-bottom:10px}
+.sample blockquote{font:500 1.12rem/1.5 'Playfair Display',Georgia,serif;margin:0}
+.analysis{background:var(--lav);padding:22px;margin-top:16px;min-height:130px}
+.analysis strong{display:block;margin-bottom:6px}
+.tags{margin-top:15px}.tag{display:inline-block;border:1px solid rgba(36,37,33,.18);padding:4px 9px;margin:0 5px 5px 0;border-radius:30px;font-size:.68rem;color:#555}
+.disclaimer{font-size:.75rem;color:var(--muted);margin-top:14px}
+.reflection-grid{display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:start}
+.questions{padding-left:20px;color:#55574f}.questions li{padding:7px 0}
+.reflection-box{background:var(--sage);padding:28px}
+.reflection-box h3{font:600 1.5rem 'Playfair Display',serif;margin:0 0 8px}
+textarea{min-height:120px;resize:vertical;margin-top:12px}
+.final{background:var(--ink);color:#f8f5ee;max-width:none}
+.final-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr .65fr;gap:40px;align-items:end}
+.final h2{font-size:clamp(2.5rem,5vw,4.5rem)}
+.final p{color:#c9c8bf;max-width:670px}
+.final-quote{font:italic 1.35rem/1.5 'Playfair Display',serif;color:#e2c6b8;border-left:1px solid var(--rust);padding-left:22px}
+footer{padding:28px clamp(22px,10vw,150px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.75rem;border-top:1px solid var(--line)}
+@media(max-width:850px){.hero{min-height:auto;padding-top:75px}.hero-mark{opacity:.25;right:-30px;bottom:20px}.section-head{grid-template-columns:1fr;gap:4px}.issue-grid{grid-template-columns:1fr}.lab-layout,.reflection-grid,.final-inner{grid-template-columns:1fr}main section{padding-top:65px;padding-bottom:65px}nav{gap:13px}nav a{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+
+</head>
+
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" style="text-decoration:none">Beyond the <b>Prompt</b></a>
+  <nav aria-label="Main navigation"><a href="#issue">The issue</a><a href="#lab">Prompt lab</a><a href="#reflect">Reflect</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero" style="max-width:none">
+    <div class="kicker">Gender · Artificial intelligence · Representation</div>
+    <h1>Who gets to<br><em>be seen?</em></h1>
+    <p class="hero-copy">A visual culture shaped by artificial intelligence is never just about what an image shows. It is also about whose stories, identities, as well as possibilities become visible and whose remain outside the frame.</p>
+    <div class="hero-meta"><a class="cta" href="#lab">Enter the prompt lab <span aria-hidden="true">↘</span></a><span class="note">A short interactive experience in critical media literacy</span></div>
+    <div class="hero-mark" aria-hidden="true">Look closer<br>question the frame</div>
+  </section>
+
+  <section id="issue">
+    <div class="section-head"><div class="index">01 / CONTEXT</div><div><h2>When patterns become expectations.</h2><p class="lede">AI image generators learn from large collections of existing images and text. When those collections reflect unequal social expectations, generated media can repeat familiar associations for example, connecting leadership with men or caregiving with women. Repetition can make a stereotype feel ordinary.</p></div></div>
+    <div class="issue-grid">
+      <article class="issue-card"><div class="symbol">01</div><h3>Who is represented?</h3><p>Notice which genders appear in professional roles, and which people are absent or pushed to the background.</p></article>
+      <article class="issue-card"><div class="symbol">02</div><h3>Who holds the power?</h3><p>Ask whose data, assumptions, as well as decisions influence the systems that produce and circulate images.</p></article>
+      <article class="issue-card"><div class="symbol">03</div><h3>What can creators do?</h3><p>Question the result, revise the prompt, add context, as well as avoid sharing images that reinforce harmful assumptions.</p></article>
+    </div>
+  </section>
+
+  <section class="band" id="lab" style="max-width:none">
+    <div class="band-inner">
+      <div class="section-head"><div class="index">02 / EXPLORE</div><div><h2>The prompt lab.</h2><p class="lede">Choose a profession and compare two ways of describing the people in an image. Watch how a small change in language can shift who is imagined as capable, visible, as well as belonging.</p></div></div>
+      <div class="lab-layout">
+        <div class="surface">
+          <div class="eyebrow">Your choices</div><h3>Shape the prompt</h3><p class="subtle">Select a profession and a representation approach.</p>
+          <label for="profession">Profession</label>
+          <select id="profession"><option value="engineer">Engineer</option><option value="nurse">Nurse</option><option value="teacher">Teacher</option><option value="scientist">Scientist</option></select>
+          <label for="approach">Prompt approach</label>
+          <select id="approach"><option value="stereotype">Unquestioned stereotype</option><option value="inclusive">Inclusive representation</option></select>
+          <button class="action" id="generate" type="button">View sample prompt ↗</button>
+          <div class="sample" aria-live="polite"><small>Illustrative prompt</small><blockquote id="prompt">“A male engineer in a hard hat, leading a construction team.”</blockquote></div>
+        </div>
+        <div class="surface">
+          <div class="eyebrow">Read between the lines</div><h3>What does it suggest?</h3><p class="subtle">The description is a starting point for critical discussion—not a claim about how every AI tool behaves.</p>
+          <div class="analysis" id="analysis" aria-live="polite"><strong>Look for the assumption.</strong>Choose a profession and approach to explore how wording can narrow or broaden representation.</div>
+          <div class="tags" id="tags"><span class="tag">Critical viewing</span><span class="tag">Gender roles</span></div>
+          <p class="disclaimer">This demonstration uses written sample prompts and explanations. It does not generate or display <b>AI images.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reflect">
+    <div class="section-head"><div class="index">03 / REFLECT</div><div><h2>Before you share, look again.</h2><p class="lede">Representation is not only about including more people. It is also about the roles, agency, context, as well as power assigned to them.</p></div></div>
+    <div class="reflection-grid">
+      <ol class="questions">
+        <li>Does the image connect a profession, skill, or personality with one gender?</li>
+        <li>Are people of different genders shown with agency as well as expertise?</li>
+        <li>Whose experiences or identities might be missing?</li>
+        <li>Could this image reinforce a stereotype if shared without context?</li>
+        <li>What would you change in the prompt to make the representation more thoughtful?</li>
+      </ol>
+      <div class="reflection-box">
+        <h3>Your observation</h3><p class="subtle">Write one thing you noticed. Your response stays in this page and is not submitted or stored.</p>
+        <label for="reflection">I noticed that…</label><textarea id="reflection" placeholder="One assumption I noticed was…"></textarea>
+        <button class="action" id="copy" type="button">Copy my reflection</button><p id="copy-status" class="disclaimer" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" style="max-width:none">
+    <div class="final-inner">
+      <div><div class="eyebrow" style="color:#d7a18f">04 / TAKEAWAY</div><h2>Don't just look.<br>Question the frame.</h2><p>Automated media is shaped by human choices, social histories, as well as the systems of power. More inclusive representation begins when creators and audiences stop treating generated images as neutral and start asking what they make visible, what they leave out, and why.</p></div>
+      <div class="final-quote">“An image can reflect the world as it is or help us imagine who else belongs in it.”</div>
+    </div>
+  </section>
+</main>
+<footer><span>BEYOND THE PROMPT · A gender and multimedia mini-prototype</span><span>Created by John Dave O. Yacap · MMS 111</span></footer>
+<script>
+const examples={
+ engineer:{
+  stereotype:['“A male engineer in a hard hat, leading a construction team.”','This wording presents engineering leadership as masculine. It narrows the audience’s mental picture of who can be an engineer.'],
+  inclusive:['“A team of engineers of different genders and backgrounds collaborating on a sustainable city project.”','This wording broadens who is visible and presents technical expertise as independent of gender.']},
+ nurse:{
+  stereotype:['“A woman nurse caring for patients in a hospital.”','This wording repeats the familiar association between women and caregiving, potentially making nursing seem naturally feminine.'],
+  inclusive:['“Nurses of different genders working together, making clinical decisions and caring for patients.”','This wording presents care as well as professional expertise as shared responsibilities across genders.']},
+ teacher:{
+  stereotype:['“A woman teacher guiding young children in a classroom.”','This wording can reinforce the assumption that teaching and nurturing are naturally women’s roles.'],
+  inclusive:['“Teachers of different genders and backgrounds leading an inclusive, collaborative classroom.”','This wording shows teaching as a profession open to people of different genders as well as experiences.']},
+ scientist:{
+  stereotype:['“A male scientist conducting a laboratory experiment.”','This wording repeats the stereotype that scientific authority and discovery are primarily masculine.'],
+  inclusive:['“Scientists of different genders and backgrounds conducting research together.”','This wording challenges narrow assumptions about who can be recognized as a scientist.']}
+};
+function update(){
+ const p=document.getElementById('profession').value,a=document.getElementById('approach').value,item=examples[p][a];
+ document.getElementById('prompt').textContent=item[0];
+ document.getElementById('analysis').innerHTML='<strong>'+(a==='stereotype'?'Assumption to question':'A more inclusive framing')+'</strong>'+item[1];
+ document.getElementById('tags').innerHTML='<span class="tag">'+(a==='stereotype'?'Stereotype':'Inclusive framing')+'</span><span class="tag">'+p+'</span><span class="tag">Gender representation</span>';
+}
+document.getElementById('generate').addEventListener('click',update);
+document.getElementById('profession').addEventListener('change',update);
+document.getElementById('approach').addEventListener('change',update);
+document.getElementById('copy').addEventListener('click',async()=>{
+ const text=document.getElementById('reflection').value.trim(),status=document.getElementById('copy-status');
+ if(!text){status.textContent='Write a reflection before copying.';return;}
+ try{await navigator.clipboard.writeText(text);status.textContent='Your reflection has been copied.';}
+ catch(e){document.getElementById('reflection').select();status.textContent='Select the text and copy it manually.';}
+});
+</script>
+</body>
+</html>
